@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Najeebullah Shah — Mobile & AI Engineering Lead</title>
+<meta name="description" content="Mobile & AI engineering lead shipping LLM, voice and vision products to production. Ex-co-founder & Head of Engineering, Pixel Pulse Studio (UK). 2.3M+ downloads.">
+<meta property="og:title" content="Syed Najeebullah Shah — Mobile & AI Engineering Lead">
+<meta property="og:description" content="Shipping LLM, voice and vision products to production. Flutter · Swift · Kotlin · Supabase · React. 2.3M+ downloads.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C1024">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C1024; --bg2:#121838; --panel:rgba(255,255,255,.045); --panel-b:rgba(255,255,255,.09);
+  --text:#E9ECF5; --muted:#949DB8; --teal:#34E0C4; --sky:#5AB8FF; --violet:#9B7BFF; --pink:#FF7AB6;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif;
+  --grad:linear-gradient(100deg,var(--teal),var(--sky) 45%,var(--violet) 80%,var(--pink));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+/* aurora backdrop */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:620px;height:620px;background:#1D6F86;top:-180px;left:-160px}
+.aurora i:nth-child(2){width:560px;height:560px;background:#4B2FA8;top:8%;right:-200px;animation-delay:-6s}
+.aurora i:nth-child(3){width:480px;height:480px;background:#0F7E6E;bottom:-200px;left:30%;opacity:.35;animation-delay:-12s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* nav */
+.nav{position:sticky;top:16px;z-index:10;margin:16px auto 0;max-width:1200px;padding:0 28px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-radius:999px;
+  background:rgba(18,24,56,.55);border:1px solid var(--panel-b);backdrop-filter:blur(16px)}
+.brand{font:700 16px var(--display);text-decoration:none;letter-spacing:-.01em}
+.nav-links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--text)}
+.status{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:8px 14px;border-radius:999px;background:rgba(52,224,196,.12);color:var(--teal);text-decoration:none;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(52,224,196,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,224,196,0)}100%{box-shadow:0 0 0 0 rgba(52,224,196,0)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:96px 0 72px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted);margin-bottom:26px}
+.kicker img{width:22px;height:22px;border-radius:6px}
+h1{font:800 clamp(46px,7vw,96px)/.95 var(--display);letter-spacing:-.04em;margin:0 0 28px}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:40ch;margin:0 0 36px}
+.lede b{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font:600 15.5px var(--body);text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--text);color:var(--bg)}
+.btn.g{border:1px solid var(--panel-b);background:var(--panel)}
+.btn.g:hover{border-color:rgba(255,255,255,.25)}
+
+/* phone: live Talk Mode */
+.phone{justify-self:center;position:relative;width:310px;aspect-ratio:9/19;border-radius:52px;padding:12px;
+  background:linear-gradient(160deg,#2A3157,#10142B);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 50px 100px -30px rgba(91,60,200,.55),0 0 0 1px rgba(0,0,0,.4) inset;transform:rotate(3deg)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#05070F;z-index:2}
+.scr{height:100%;border-radius:42px;overflow:hidden;position:relative;background:radial-gradient(120% 70% at 50% 0%,#253A7A 0%,#151B3D 55%,#0D1128 100%);display:flex;flex-direction:column;padding:58px 16px 18px}
+.app{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.app .ic{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font:800 15px var(--display);color:#0C1024}
+.app b{font:600 14px var(--body);display:block}.app small{font-size:11.5px;color:var(--teal)}
+.chat{flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:86%;padding:9px 12px;border-radius:16px;font-size:13px;line-height:1.4;animation:pop .35s ease-out both}
+.msg.u{align-self:flex-end;background:rgba(255,255,255,.14);border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:rgba(52,224,196,.14);border:1px solid rgba(52,224,196,.25);border-bottom-left-radius:5px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:46px;margin-top:12px;border-radius:24px;background:rgba(255,255,255,.07)}
+.wave span{width:4px;border-radius:4px;background:var(--grad);height:8px;animation:eq 1s ease-in-out infinite}
+.wave span:nth-child(2n){animation-delay:-.3s}.wave span:nth-child(3n){animation-delay:-.6s}.wave span:nth-child(5n){animation-delay:-.15s}
+@keyframes eq{50%{height:30px}}
+.float{position:absolute;padding:10px 14px;border-radius:16px;background:rgba(18,24,56,.8);border:1px solid var(--panel-b);backdrop-filter:blur(10px);font-size:12.5px;color:var(--muted);transform:rotate(-3deg)}
+.float b{display:block;font:700 20px var(--display);color:var(--text)}
+.f1{left:-90px;top:18%}.f2{right:-70px;bottom:14%}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--panel-b);border-radius:28px;background:var(--panel);backdrop-filter:blur(10px);overflow:hidden}
+.stat{padding:30px 28px;border-right:1px solid var(--panel-b)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:14.5px;color:var(--muted)}
+
+section{padding:120px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+h2{font:800 clamp(36px,4.6vw,62px)/1 var(--display);letter-spacing:-.035em;margin:0;max-width:16ch}
+.sh p{color:var(--muted);max-width:44ch;margin:0}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;border-radius:28px;padding:28px;background:var(--panel);border:1px solid var(--panel-b);overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(155,123,255,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card h3{font:700 23px/1.15 var(--display);letter-spacing:-.015em;margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.c-a{grid-column:span 4;min-height:300px}.c-b{grid-column:span 2}.c-c{grid-column:span 2}.c-d{grid-column:span 2}.c-e{grid-column:span 2}.c-f{grid-column:span 6;min-height:auto}
+.vis{position:absolute;inset:0 0 auto 0;height:58%;pointer-events:none}
+.bubbles{position:absolute;top:28px;right:28px;width:52%;display:flex;flex-direction:column;gap:8px}
+.bubbles div{padding:9px 13px;border-radius:14px;font-size:13px;background:rgba(255,255,255,.08);width:fit-content}
+.bubbles div:nth-child(2){align-self:flex-end;background:rgba(52,224,196,.14);border:1px solid rgba(52,224,196,.25)}
+.bubbles .cite{font-size:11px;color:var(--teal)}
+.mini-wave{position:absolute;top:34px;left:28px;right:28px;display:flex;gap:5px;align-items:center;height:70px}
+.mini-wave span{flex:1;border-radius:4px;background:var(--grad);height:20%;animation:eq2 1.4s ease-in-out infinite}
+@keyframes eq2{50%{height:90%}}
+.widget{position:absolute;top:26px;left:28px;display:flex;gap:10px}
+.widget div{width:84px;height:84px;border-radius:22px;background:linear-gradient(160deg,rgba(90,184,255,.3),rgba(155,123,255,.25));border:1px solid var(--panel-b);padding:10px;font-size:11px;color:var(--muted)}
+.widget b{display:block;font:700 19px var(--display);color:var(--text)}
+.frame{position:absolute;top:26px;left:28px;right:28px;height:96px;border-radius:18px;border:1.5px dashed rgba(52,224,196,.5);display:grid;place-items:center;font-size:12.5px;color:var(--teal)}
+.votes{position:absolute;top:26px;left:28px;right:28px;display:flex;flex-direction:column;gap:7px}
+.votes div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:12.5px}
+.votes em{font-style:normal;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.flow span{padding:8px 14px;border-radius:999px;border:1px solid var(--panel-b);font-size:14px;background:rgba(255,255,255,.04)}
+.flow i{color:var(--muted);font-style:normal}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{border-radius:28px;border:1px solid var(--panel-b);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.pc .art{height:190px;position:relative;display:flex;align-items:flex-end;padding:22px 26px}
+.pc .art b{font:800 64px/1 var(--display);letter-spacing:-.04em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.3)}
+.pc .art small{position:absolute;top:22px;left:26px;font-size:13px;color:rgba(255,255,255,.8)}
+.a1{background:linear-gradient(135deg,#0F7E6E,#1D4E89)}.a2{background:linear-gradient(135deg,#4B2FA8,#B4447F)}
+.a3{background:linear-gradient(135deg,#1D4E89,#4B2FA8)}.a4{background:linear-gradient(135deg,#8A3C6A,#C76E2E)}
+.pc .bd{padding:24px 26px 28px}
+.pc h3{font:700 22px/1.2 var(--display);margin:0 0 8px;letter-spacing:-.01em}
+.pc p{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--text)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--violet),transparent)}
+.tl li{position:relative;display:grid;grid-template-columns:180px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--panel-b)}
+.tl li::before{content:"";position:absolute;left:-27px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl li:first-child::before{background:var(--teal);box-shadow:0 0 16px var(--teal)}
+.when{color:var(--muted);font-size:14.5px;padding-top:4px}
+.tl h3{font:700 21px/1.25 var(--display);margin:0;letter-spacing:-.01em}
+.org{color:var(--teal);font-size:14.5px;margin:3px 0 8px}
+.tl p{margin:0;color:var(--muted);max-width:64ch;font-size:15.5px}
+
+/* marquee */
+.marquee{position:relative;z-index:1;margin-top:120px;border-block:1px solid var(--panel-b);overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 40s linear infinite;font:700 30px var(--display);color:rgba(233,236,245,.5);letter-spacing:-.02em}
+.track span:nth-child(3n){color:var(--text)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* contact */
+.contact{margin:120px 0 40px;border-radius:36px;padding:72px 56px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1A2156,#2A1660 60%,#0F4F57);border:1px solid var(--panel-b)}
+.contact h2{max-width:14ch;font-size:clamp(40px,5.4vw,76px)}
+.contact p{color:#C3C9E0;max-width:52ch;margin:22px 0 34px}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px;padding:12px 0 48px}
+
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.creds div{border:1px solid var(--panel-b);background:var(--panel);border-radius:24px;padding:24px}
+.creds h3{font:700 18px var(--display);margin:0 0 8px}.creds p{margin:0;color:var(--muted);font-size:15px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mi{display:block;text-decoration:none;border:1px solid var(--panel-b);background:var(--panel);border-radius:24px;padding:24px;transition:border-color .2s,transform .2s}
+a.mi:hover{border-color:rgba(52,224,196,.5);transform:translateY(-2px)}
+.mi b{display:block;font:700 19px/1.25 var(--display);margin-bottom:6px}.mi span{color:var(--muted);font-size:15px}
+@media (max-width:980px){.creds,.more{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.creds,.more{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:64px}.phone{transform:none}.f1{left:-30px}.f2{right:-20px}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--panel-b)}
+  .bento{grid-template-columns:1fr 1fr}.c-a,.c-f{grid-column:span 2}.c-b,.c-c,.c-d,.c-e{grid-column:span 1}
+  .proj{grid-template-columns:1fr}.nav-links{display:none}
+}
+@media (max-width:620px){
+  .brand{font-size:14px;white-space:nowrap}.status{font-size:12.5px;padding:7px 11px;white-space:nowrap}
+  .bento{grid-template-columns:1fr}.c-a,.c-b,.c-c,.c-d,.c-e,.c-f{grid-column:span 1}
+  .tl li{grid-template-columns:1fr;gap:4px}.contact{padding:48px 28px}.f1,.f2{display:none}
+  .bubbles{width:70%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="nav"><div class="nav-in">
+  <a class="brand" href="#top">Syed Najeebullah Shah</a>
+  <nav class="nav-links" aria-label="Sections"><a href="#build">What I build</a><a href="#work">Work</a><a href="#experience">Journey</a><a href="#contact">Contact</a></nav>
+  <a class="status" href="#contact"><span class="dot"></span>Open to Lead roles</a>
+</div></div>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <div class="kicker">Mobile &amp; AI Engineering Lead · Islamabad, remote worldwide</div>
+      <h1>I ship AI that lives <span class="g">in your pocket.</span></h1>
+      <p class="lede">LLM chat, voice and vision features, built and shipped to production on iOS and Android. <b>11+ years, 60+ apps, 2.3M+ downloads.</b> Ex-co-founder and Head of Engineering at Pixel Pulse Studio (UK).</p>
+      <div class="cta">
+        <a class="btn p" href="mailto:snaj133@gmail.com">Start a conversation</a>
+        <a class="btn g" href="https://www.linkedin.com/in/syed-najeeb-shah">LinkedIn</a>
+        <a class="btn g" href="https://github.com/pixelpulsestudio">GitHub</a>
+      </div>
+    </div>
+
+    <div class="phone" role="img" aria-label="Animated demo of Talk Mode, a voice AI coach answering questions about Syed's work">
+      <div class="scr">
+        <div class="app"><div class="ic">C</div><div><b>AI Coach · Talk Mode</b><small id="state">● Listening</small></div></div>
+        <div class="chat" id="chat" aria-live="off"></div>
+        <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="float f1"><b>2.3M+</b>downloads</div>
+      <div class="float f2"><b>45K+</b>schools served</div>
+    </div>
+  </header>
+
+  <div class="stats rv">
+    <div class="stat"><b data-count="11" data-suf="+">11+</b><span>years shipping mobile</span></div>
+    <div class="stat"><b data-count="60" data-suf="+">60+</b><span>apps in the stores</span></div>
+    <div class="stat"><b>2.3M+</b><span>downloads on my own app</span></div>
+    <div class="stat"><b>5–10</b><span>people on the team I lead</span></div>
+  </div>
+
+  <section id="build">
+    <div class="sh rv"><h2>What I'm building now</h2><p>At Masaj Co. I lead a team of 5–10 on <a href="https://www.chrug.com">Chrug</a>, an AI coaching app for iOS and Android, across Flutter, Supabase and React.</p></div>
+    <div class="bento">
+      <article class="card c-a rv">
+        <div class="bubbles" aria-hidden="true"><div>Should I add a set to squats?</div><div>Yes, add one set this week.<br><span class="cite">[1] Cited research</span></div><div>Apply it to my plan</div></div>
+        <h3>AI Coach chat</h3>
+        <p>Streaming answers with research citations and image attachments. The model proposes, the user confirms, the system applies, so AI never changes data without approval.</p>
+      </article>
+      <article class="card c-b rv"><div class="mini-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <h3>Talk Mode</h3><p>Hands-free voice-to-voice coaching with barge-in. I fixed the native audio races on iOS and Android.</p></article>
+      <article class="card c-c rv"><div class="frame" aria-hidden="true">Analysing squat depth…</div>
+        <h3>Vision with Gemini</h3><p>Lifting-video form analysis and a projected-physique preview from the user's own photo.</p></article>
+      <article class="card c-d rv"><div class="widget" aria-hidden="true"><div><b>1,840</b>kcal left</div><div><b>142g</b>protein</div></div>
+        <h3>SwiftUI widgets</h3><p>Home and Lock Screen widgets, plus a Swift background bridge so long AI requests survive.</p></article>
+      <article class="card c-e rv"><div class="votes" aria-hidden="true"><div>Dark mode for logs <em>▲ 214</em></div><div>Apple Watch sync <em>Shipped</em></div></div>
+        <h3>Feedback Board</h3><p>Voting, comments, duplicate merging and "Shipped" notes across Flutter, Postgres and React.</p></article>
+      <article class="card c-f rv">
+        <h3>How my team ships</h3>
+        <p>AI-accelerated, human-checked delivery, with several tickets moving in parallel.</p>
+        <div class="flow"><span>Jira + Figma</span><i>→</i><span>Claude Code planner</span><i>→</i><span>Builder &amp; auditor agents</span><i>→</i><span>Parallel worktrees</span><i>→</i><span>Review &amp; verification gates</span><i>→</i><span>Codemagic to App Store</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sh rv"><h2>Products I built and grew</h2><p>Engineering plus the part most engineers skip: ranking, monetising and keeping apps alive in the stores.</p></div>
+    <div class="proj">
+      <article class="pc rv"><div class="art a1"><small>Own app · Android, later Flutter</small><b>2.3M+</b></div><div class="bd">
+        <h3>File Explorer &amp; Manager</h3><p>Fast storage indexing, archives, Bluetooth and Wi-Fi sharing. I ran its ASO and Google Ads (200K impressions in a day); $100+/day AdMob revenue at peak. Rebuilt in Flutter: ~10K organic downloads in six months.</p>
+        <div class="tags"><span>Kotlin</span><span>Flutter</span><span>ASO</span><span>AdMob</span></div></div></article>
+      <article class="pc rv"><div class="art a3"><small>Government of Khyber Pakhtunkhwa</small><b>45K+</b></div><div class="bd">
+        <h3>Education monitoring app</h3><p>Used by 1,500+ officials across 45K+ public schools, often with no signal. Offline capture with secure sync; reporting about 30% faster.</p>
+        <div class="tags"><span>Java</span><span>Offline-first</span><span>Secure sync</span></div></div></article>
+      <article class="pc rv"><div class="art a2"><small>Pixel Pulse Studio · UK</small><b>AI</b></div><div class="bd">
+        <h3>DocSuite &amp; CleanChamp</h3><p>An AI document scanner with OCR, translation and PDF tools, and an AI storage cleaner. Built in Flutter and public on <a href="https://github.com/pixelpulsestudio">GitHub</a>.</p>
+        <div class="tags"><span>Flutter</span><span>OCR</span><span>LLM APIs</span><span>Firebase</span></div></div></article>
+      <article class="pc rv"><div class="art a4"><small>Client apps · ASO</small><b>1M+</b></div><div class="bd">
+        <h3>App Store Optimization</h3><p>Keywords, listings, screenshots and icons, including a video-recovery app at 1M+ downloads (4.4★, 9.6K reviews) and four more past 100K.</p>
+        <div class="tags"><span>ASO</span><span>Play Console</span><span>Store experiments</span></div></div></article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sh rv"><h2>From native Android to AI products</h2><p>B.Eng. Software Engineering, UET Peshawar · Google Associate Android Developer</p></div>
+    <ol class="tl rv">
+      <li><div class="when">Jul 2026 – now</div><div><h3>Full-Stack Mobile &amp; AI Engineer</h3><div class="org">Masaj Co. · Kuwait, remote</div><p>Lead a team of 5–10 on Chrug: Flutter, Swift, Supabase/PostgreSQL, React, Claude and Gemini.</p></div></li>
+      <li><div class="when">Jul 2024 – Jun 2026</div><div><h3>Co-Founder &amp; Head of Engineering</h3><div class="org">Pixel Pulse Studio Ltd · Southampton, UK</div><p>Led a team of 3 across product, design, development, QA, release and ASO for Flutter apps on Android, iOS and web.</p></div></li>
+      <li><div class="when">Mar 2019 – Jun 2024</div><div><h3>SQA &amp; ASO Engineer, Android &amp; Flutter</h3><div class="org">Art Lab Technologies · Peshawar</div><p>Release sign-off for 20+ Android apps, Play policy compliance and store experiments; published three Flutter apps.</p></div></li>
+      <li><div class="when">2017 – Feb 2019</div><div><h3>Founder &amp; Android Developer</h3><div class="org">Art Lab · own publishing venture, part-time</div><p>Built and grew File Explorer &amp; Manager to 2.3M+ downloads and $100+/day in AdMob revenue; ran its Google Ads to 200K impressions in a day.</p></div></li>
+      <li><div class="when">Nov 2017 – Feb 2019</div><div><h3>Android Developer</h3><div class="org">Education Monitoring Authority, Govt. of KP</div><p>Built the province's school-monitoring app.</p></div></li>
+      <li><div class="when">Nov 2014 – Aug 2017</div><div><h3>Native Android Developer &amp; Designer</h3><div class="org">Sharpsol Technologies · Mardan</div><p>Shipped 40+ Android apps, including a 100K+ download pedometer; mentored junior developers.</p></div></li>
+      <li><div class="when">Alongside all roles</div><div><h3>ASO &amp; Store-Listing Consultant</h3><div class="org">Freelance · Upwork</div><p>Keyword research, listings, screenshots and icons for client publishers, including a 1M+ download app and four more past 100K.</p></div></li>
+    </ol>
+    <div class="creds rv">
+      <div><h3>Education</h3><p>B.Eng. Software Engineering<br>UET Peshawar, 2009–2014</p></div>
+      <div><h3>Certifications</h3><p>Google Associate Android Developer · Google Play Academy: Store Listing · Semrush ASO &amp; SEO · Python for Everybody (University of Michigan) · Introduction to Jira</p></div>
+      <div><h3>Languages</h3><p>English (professional) · Urdu · Pashto (native)</p></div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="sh rv"><h2>More I've shipped</h2><p>Web platforms and apps built for clients and my own studio.</p></div>
+    <div class="more rv">
+      <a class="mi" href="https://www.khaiberirrigation.com"><b>Khaiber Irrigation &amp; Landscaping</b><span>Corporate website for a Dubai firm with 400+ projects. QA, performance and SEO, end to end.</span></a>
+      <div class="mi"><b>Khpalwali</b><span>AI-driven matrimonial platform, web and mobile: matchmaking, profile analysis, privacy-first design. In development.</span></div>
+      <div class="mi"><b>Pedometer</b><span>Sensor-based step and calorie tracker with 100K+ downloads on Google Play.</span></div>
+      <div class="mi"><b>Labour Education Foundation</b><span>Website for a non-profit education foundation.</span></div>
+      <div class="mi"><b>Pixel Pulse Studio</b><span>Studio website: responsive, SEO-ready, hosted and maintained in-house.</span></div>
+      <div class="mi"><b>40+ Android apps</b><span>Shipped at Sharpsol and its publishers, with UI, icons and store assets designed in-house.</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="marquee" aria-label="Tech stack"><div class="track">
+  <span>Flutter</span><span>Swift</span><span>SwiftUI</span><span>Kotlin</span><span>Supabase</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Claude API</span><span>Gemini</span><span>Speech-to-text</span><span>Firebase</span><span>Codemagic</span><span>ASO</span>
+  <span aria-hidden="true">Flutter</span><span aria-hidden="true">Swift</span><span aria-hidden="true">SwiftUI</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">React</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Claude API</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">Speech-to-text</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">Codemagic</span><span aria-hidden="true">ASO</span>
+</div></div>
+
+<div class="wrap">
+  <div class="contact rv" id="contact">
+    <h2>Let's build what's next.</h2>
+    <p>Open to Lead, Principal and Founding Engineer, Forward Deployed and AI Product roles. Remote with US, UK and European teams; remote, hybrid or on-site in Pakistan.</p>
+    <div class="links">
+      <a class="btn p" href="mailto:snaj133@gmail.com">snaj133@gmail.com</a>
+      <a class="btn g" href="https://www.linkedin.com/in/syed-najeeb-shah">LinkedIn</a>
+      <a class="btn g" href="https://github.com/pixelpulsestudio">GitHub</a>
+    </div>
+  </div>
+  <footer><span>© 2026 Syed Najeebullah Shah</span><span>Built by hand. Shipped like an app.</span></footer>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  // card spotlight
+  document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  // Talk Mode demo
+  const chat=document.getElementById('chat'), st=document.getElementById('state');
+  const script=[
+    ['u','What have you shipped?'],
+    ['a','60+ apps. My own file manager hit 2.3M+ downloads.'],
+    ['u','What are you building now?'],
+    ['a','AI coaching on iOS & Android: chat, voice and Gemini vision.'],
+    ['u','Do you lead a team?'],
+    ['a','Yes, 5–10 people today. I co-founded a UK studio before that.']
+  ];
+  if(reduce){script.forEach(([w,t])=>add(w,t));return}
+  let i=0;
+  function add(w,t){const d=document.createElement('div');d.className='msg '+w;d.textContent=t;chat.appendChild(d);while(chat.children.length>4)chat.firstChild.remove()}
+  function step(){
+    if(i>=script.length){i=0;chat.innerHTML=''}
+    const [w,t]=script[i++];
+    st.textContent = w==='u' ? '● Listening' : '● Speaking';
+    add(w,t);
+    setTimeout(step, w==='u'?1300:2600);
+  }
+  setTimeout(step,600);
+})();
+</script>
+</body>
+</html>
